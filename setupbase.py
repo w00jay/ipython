@@ -182,10 +182,10 @@ def git_prebuild(pkg_dir, build_cmd=build_py):
 
         def _record_commit(self, base_dir):
             import subprocess
-            proc = subprocess.Popen('git rev-parse --short HEAD',
+            proc = subprocess.Popen(['git', 'rev-parse', '--short', 'HEAD'],
                                     stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE,
-                                    shell=True)
+                                    shell=False)
             repo_commit, _ = proc.communicate()
             repo_commit = repo_commit.strip().decode("ascii")
 

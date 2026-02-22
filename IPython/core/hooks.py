@@ -73,8 +73,8 @@ def editor(self, filename, linenum=None, wait=True):
         editor = '"%s"' % editor
 
     # Call the actual editor
-    proc = subprocess.Popen('%s %s %s' % (editor, linemark, filename),
-                            shell=True)
+    proc = subprocess.Popen(['%s', '%s', '%s'] % (editor, linemark, filename),
+                            shell=False)
     if wait and proc.wait() != 0:
         raise TryNext()
 
