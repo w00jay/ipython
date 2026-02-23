@@ -6,7 +6,7 @@ import subprocess
 
 from toollib import cd, sh
 
-tag = subprocess.check_output('git describe --tags', shell=True).decode('utf8', 'replace').strip()
+tag = subprocess.check_output(['git', 'describe', '--tags'], shell=False).decode('utf8', 'replace').strip()
 base_name = 'ipython-%s' % tag
 tar_name = '%s.tgz' % base_name
 

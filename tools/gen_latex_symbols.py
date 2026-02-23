@@ -16,7 +16,7 @@ print("Importing latex_symbols.jl from Julia...")
 import requests
 
 url = "https://raw.githubusercontent.com/JuliaLang/julia/master/stdlib/REPL/src/latex_symbols.jl"
-r = requests.get(url)
+r = requests.get(url, timeout=30)
 
 
 # Build a list of key, value pairs
